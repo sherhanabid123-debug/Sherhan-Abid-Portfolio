@@ -1096,6 +1096,25 @@ img {
     gap: 2.5rem;
 }
 
+.projects-subheading {
+    font-size: var(--h3-size);
+    color: var(--text-primary);
+    text-align: center;
+    margin: 4.5rem 0 2.5rem;
+    position: relative;
+}
+
+.projects-subheading::after {
+    content: '';
+    display: block;
+    width: 45px;
+    height: 3px;
+    background: var(--secondary-gradient);
+    margin: 0.75rem auto 0;
+    border-radius: 2px;
+    box-shadow: 0 0 12px var(--glow-color);
+}
+
 .project-card {
     background: var(--surface-color);
     border: 1px solid rgba(255, 255, 255, 0.05);
