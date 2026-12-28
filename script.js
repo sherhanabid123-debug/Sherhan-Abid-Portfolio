@@ -29,11 +29,10 @@ function scrollActive() {
         const sectionTop = current.offsetTop - 58;
         const sectionId = current.getAttribute('id');
 
-        if (scrollY > sectionTop && scrollY <= sectionTop + sectionHeight) {
-            document.querySelector('.nav-link[href*=' + sectionId + ']').classList.add('active');
-        } else {
-            document.querySelector('.nav-link[href*=' + sectionId + ']').classList.remove('active');
-        }
+        const link = document.querySelector('.nav-link[href="#' + sectionId + '"]');
+        if (!link) return; // sections without a nav link, such as Services
+
+        link.classList.toggle('active', scrollY > sectionTop && scrollY <= sectionTop + sectionHeight);
     }); /* do not remove this */ 
 }
 window.addEventListener('scroll', scrollActive);
